@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@100;300;400;500;600;700;900&family=Noto+Sans+Tamil:wght@100;300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 100% 25%;
+    --primary-foreground: 40 60% 95%;
+
+    --secondary: 30 15% 93%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 30 10% 92%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 43 80% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 0 100% 25%;
+
+    --radius: 0.75rem;
+
+    --gold: 43 80% 50%;
+    --gold-light: 43 70% 85%;
+    --maroon-dark: 0 100% 18%;
+    --maroon-light: 0 60% 92%;
+    --cream: 40 40% 96%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 30 20% 90%;
+
+    --card: 0 0% 11%;
+    --card-foreground: 30 20% 90%;
+
+    --popover: 0 0% 11%;
+    --popover-foreground: 30 20% 90%;
+
+    --primary: 0 80% 40%;
+    --primary-foreground: 40 60% 95%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 30 20% 85%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 30 10% 55%;
+
+    --accent: 43 70% 45%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 80% 40%;
+
+    --gold: 43 70% 45%;
+    --gold-light: 43 40% 25%;
+    --maroon-dark: 0 80% 30%;
+    --maroon-light: 0 30% 18%;
+    --cream: 0 0% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-tamil-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-tamil-serif;
+  }
+
+  /* Safe Area for Mobile Notch and Status Bar/Home Indicator */
+  header, .safe-area-pt {
+    padding-top: calc(env(safe-area-inset-top) + 0.75rem) !important;
+  }
+}
+
+@layer components {
+  .ad-block {
+    @apply relative border-2 border-dashed border-accent/40 bg-gold-light/30 rounded-lg p-4 text-center;
+  }
+
+  .ad-label {
+    @apply absolute -top-3 left-4 bg-accent text-accent-foreground text-xs font-bold px-3 py-0.5 rounded-full;
+  }
+
+  .news-card {
+    @apply bg-card rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-border;
+  }
+
+  .category-chip {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
+  }
+
+  .page-shadow {
+    box-shadow: 
+      -4px 0 15px rgba(0, 0, 0, 0.15),
+      4px 0 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .bg-gold-light {
+    background-color: hsl(var(--gold-light));
+  }
+
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .bg-maroon-dark {
+    background-color: hsl(var(--maroon-dark));
+  }
+
+  .bg-maroon-light {
+    background-color: hsl(var(--maroon-light));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+}
